@@ -2,6 +2,10 @@
 
 Mise is an Android app that suggests meal recipes based on the ingredients in your kitchen. Type what you have, tap a quick-add suggestion, or share a grocery list from Instacart. Mise searches an open recipe library and ranks dinners by how much of each recipe you already own.
 
+## Download
+
+**[Download the latest APK](https://github.com/harishraoyadagiri/mise-recipes/releases/latest)** from Releases. Under **Assets**, tap `mise-1.0.0.apk` on your Android phone (Android 8.0 or newer), open it, and allow installs from unknown sources if asked.
+
 ## Features
 
 - **Pantry**: add ingredients by typing (commas work too), use quick-add chips, and remove items with a tap. Your pantry is stored on the device.
