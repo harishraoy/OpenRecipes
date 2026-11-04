@@ -1,24 +1,56 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+fun props(name: String) = Properties().apply {
+    val f = rootProject.file(name)
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
+// Release signing reads keystore.properties at the project root (never committed).
+// Create it with scripts/create-upload-key.ps1.
+val signing = props("keystore.properties")
+val hasUploadKey = signing.getProperty("storeFile")?.let { rootProject.file(it).exists() } == true
+
+// Optional TheMealDB supporter key in local.properties as mealdb.key=...; "1" is the free test key.
+val mealDbKey: String = props("local.properties").getProperty("mealdb.key") ?: "1"
+
 android {
-    namespace = "com.mise.recipes"
-    compileSdk = 35
+    namespace = "io.github.harishraoyadagiri.openrecipes"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.mise.recipes"
+        applicationId = "io.github.harishraoyadagiri.openrecipes"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.1.0"
+        buildConfigField("String", "MEALDB_KEY", "\"$mealDbKey\"")
+    }
+
+    signingConfigs {
+        if (hasUploadKey) {
+            create("upload") {
+                storeFile = rootProject.file(signing.getProperty("storeFile"))
+                storePassword = signing.getProperty("storePassword")
+                keyAlias = signing.getProperty("keyAlias")
+                keyPassword = signing.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Without an upload key, release builds fall back to the debug key so they can be
+            // installed for testing. Google Play rejects debug-signed uploads.
+            signingConfig = if (hasUploadKey) signingConfigs.getByName("upload") else signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -30,6 +62,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

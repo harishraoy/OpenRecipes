@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "mise-recipes"
+rootProject.name = "OpenRecipes"
 include(":app")
