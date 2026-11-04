@@ -3,7 +3,7 @@
 Everything the app needs is already in this repo: the signed bundle comes from the build, and the listing text, graphics and privacy policy are in this folder. This page lists the steps that only the account owner can do, along with the exact answers to give.
 
 - **App ID:** `io.github.harishraoyadagiri.openrecipes`. It can never change after the first upload.
-- **Privacy policy URL:** https://harishraoyadagiri.github.io/openrecipes-privacy/
+- **Privacy policy URL:** https://harishraoyadagiri.dev/openrecipes-privacy/
 - **Upload file:** `app/build/outputs/bundle/release/app-release.aab`, built with `./gradlew bundleRelease` after the upload key exists.
 
 ## 1. Developer account (one time)
@@ -40,7 +40,7 @@ Rebuild with `./gradlew bundleRelease`. The free key `1` is fine for the closed 
 
 | Form | Answer |
 |---|---|
-| Privacy policy | https://harishraoyadagiri.github.io/openrecipes-privacy/ |
+| Privacy policy | https://harishraoyadagiri.dev/openrecipes-privacy/ |
 | App access | All functionality is available without special access |
 | Ads | No, my app does not contain ads |
 | Content rating | Category: *All other app types*. Answer **No** to violence, sexuality, language, controlled substances, gambling, user interaction, sharing location and digital purchases. If asked about alcohol references, mention that some recipes use wine or beer as a cooking ingredient. The expected rating is Everyone / PEGI 3. |
