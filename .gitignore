@@ -11,3 +11,4 @@ captures/
 *.jks
 keystore.properties
 upload-key/
+play-store/testers.csv
