@@ -2,9 +2,7 @@
 
 OpenRecipes is an Android app that suggests meal recipes based on the ingredients in your kitchen. Type what you have, tap a quick-add suggestion, or share a grocery list from Instacart. OpenRecipes searches an open recipe library and ranks dinners by how much of each recipe you already own.
 
-## Download
-
-**[Download the latest APK](https://github.com/harishraoyadagiri/OpenRecipes/releases/latest)** from Releases. Under **Assets**, tap `openrecipes-1.1.0.apk` on your Android phone (Android 8.0 or newer), open it, and allow installs from unknown sources if asked.
+![OpenRecipes](play-store/graphics/feature-graphic-1024x500.png)
 
 ## Features
 
